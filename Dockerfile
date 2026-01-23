@@ -17,7 +17,9 @@ WORKDIR /opt/flask-app
 RUN npm install
 RUN npm run build
 RUN pip3 install -r requirements.txt
-RUN splunk-py-trace-bootstrap
+RUN pip3 install opentelemetry-distro
+RUN pip3 install opentelemetry-exporter-otlp
+RUN opentelemetry-bootstrap --action=install
 
 # expose port
 EXPOSE 5000
